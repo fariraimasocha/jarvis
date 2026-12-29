@@ -19,6 +19,7 @@
 </p>
 
 <p align="center">
+  <a href="https://jarvis.fariraimasocha.co.zw">Website</a> ·
   <a href="#install">Install</a> ·
   <a href="#usage">Usage</a> ·
   <a href="#build-from-source">Build from source</a> ·
@@ -41,7 +42,11 @@
 
 ## Install
 
-There is no prebuilt release yet, so build it yourself. It takes about a minute:
+1. [**Download Jarvis.dmg**](https://jarvis.fariraimasocha.co.zw/download/Jarvis.dmg) from [jarvis.fariraimasocha.co.zw](https://jarvis.fariraimasocha.co.zw).
+2. Open it and drag Jarvis to **Applications**.
+3. Open Jarvis. The app is not notarized by Apple yet, so macOS blocks it the first time. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only do this once per download.
+
+If you would rather build it yourself, it takes about a minute:
 
 ```bash
 git clone https://github.com/fariraimasocha/jarvis.git
@@ -53,7 +58,7 @@ make install   # builds Jarvis.app, copies it to /Applications and opens it
 
 - **System:** macOS 14.2 or later
 - **Hardware:** Apple silicon (M1 or later). Intel Macs are not supported.
-- **Tools:** Xcode Command Line Tools (`xcode-select --install`)
+- **Tools:** Xcode Command Line Tools (`xcode-select --install`), only if you build it yourself
 - **Disk:** about 600 MB for the voice model
 - **Permissions:**
   - **Microphone**, to hear you
@@ -77,6 +82,15 @@ make run       # build build/Jarvis.app and open it
 make install   # build and install to /Applications
 make app       # build only
 make test      # run the tests (swift test)
+make dmg       # package the app as site/public/download/Jarvis.dmg
+```
+
+The website lives in [`site/`](site). It is a [TanStack Start](https://tanstack.com/start) app (React and Vite) that is prerendered to static files, so nothing runs on a server. Run these from `site/` after `npm install`:
+
+```sh
+npm run dev      # serve it locally
+npm run build    # prerender the page into site/dist/client
+npm run deploy   # rebuild the DMG, build the site and publish both to Cloudflare
 ```
 
 It is a plain Swift package with no Xcode project. `swift build` fetches the whisper.cpp XCFramework from `Package.swift`, and the `Makefile` puts the `.app` bundle together and signs it ad hoc.

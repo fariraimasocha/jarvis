@@ -66,6 +66,7 @@ function Shell({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: FIRST }} />
         <HeadContent />
+        <script defer data-website-id="095u58311n0q5a2k" src="https://analyitika.farirai.workers.dev/js/script.js" />
       </head>
       <body>
         {children}
